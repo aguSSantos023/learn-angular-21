@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
 })
 export class Sidebar {
 
-  isOpen = signal(true);
+  isOpen = signal<boolean>(true);
 
   toggle() {
     this.isOpen.update(v => !v);

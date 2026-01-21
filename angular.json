@@ -25,9 +25,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ]
+            "styles": ["src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -60,7 +58,8 @@
               "buildTarget": "learn-angular-21:build:production"
             },
             "development": {
-              "buildTarget": "learn-angular-21:build:development"
+              "buildTarget": "learn-angular-21:build:development",
+              "hmr": false
             }
           },
           "defaultConfiguration": "development"
