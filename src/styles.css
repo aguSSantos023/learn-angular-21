@@ -7,6 +7,33 @@
   --font-darker: 'Darker Grotesque', sans-serif;
 }
 
+@layer base {
+  section ul {
+    @apply list-disc ml-6 space-y-4;
+  }
+
+  section ul ul {
+    @apply mt-2 space-y-1 text-gray-600;
+    list-style-type: circle;
+  }
+
+  section ul li span {
+    @apply font-bold;
+  }
+
+  section ul li ul span {
+    @apply font-semibold;
+  }
+
+  section h3 {
+    @apply text-4xl font-darker font-bold mb-4;
+  }
+
+  section p {
+    @apply mb-4 text-gray-800;
+  }
+}
+
 @font-face {
   font-family: 'Monoton';
   src: url('/fonts/Monoton/Monoton-Regular.ttf') format('truetype');

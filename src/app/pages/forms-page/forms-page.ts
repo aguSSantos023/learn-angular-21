@@ -1,11 +1,32 @@
 import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { CodeView } from '../../shared/components/code-view/code-view';
 
 @Component({
   selector: 'app-forms-page',
-  imports: [],
+  imports: [CodeView, ReactiveFormsModule],
   templateUrl: './forms-page.html',
   styleUrl: './forms-page.css',
 })
 export class FormsPage {
+  nameControl = new FormControl('', { validators: [Validators.required] });
 
+  readonly reactiveCodeExample = `--code--
+
+  import { Component } from '@angular/core';
+  import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+
+  @Component({
+    imports: [ReactiveFormsModule],
+    template: \`
+      <input [formControl]="nameControl" />
+      @if (nameControl.invalid && nameControl.dirty) {
+        <span>El nombre es obligatorio</span>
+      }
+    \`
+  })
+  export class ReactiveComponent {
+    nameControl = new FormControl('', [Validators.required]);
+  }
+  `.trim();
 }

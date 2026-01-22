@@ -53,6 +53,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "allowedHosts": ["rec-lan-red-prayer.trycloudflare.com"]
+          },
           "configurations": {
             "production": {
               "buildTarget": "learn-angular-21:build:production"
