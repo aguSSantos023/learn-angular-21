@@ -1,85 +1,144 @@
-<header class="mb-10">
+<header class="mb-28">
   <h1 class="font-Monoton text-6xl">FORMULARIOS</h1>
   <h2 class="font-darker text-3xl tracking-widest">REACTIVOS VS PLANTILLA</h2>
 </header>
 
-<section class="max-w-3xl text-gray-800 font-darker text-2xl">
-  <h3>Formularios Reactivos ( Reactive Forms )</h3>
-  <p>
-    Es el enfoque preferido para aplicaciones robustas y escalables. En Angular 21, siguen siendo la
-    opción "pro" por su control explícito.
-  </p>
+<div class="mb-20">
+  <section class="max-w-3xl text-gray-800 font-darker text-2xl mb-10">
+    <h3>Formularios Reactivos ( Reactive Forms )</h3>
+    <p>
+      Es el enfoque preferido para aplicaciones robustas y escalables. En Angular 21, siguen siendo
+      la opción "pro" por su control explícito.
+    </p>
 
-  <ul>
-    <li>
-      <span>Filosofía:</span> El "Modelo" es el centro de la verdad. Tú creas el objeto del
-      formulario en el código TypeScript.
-    </li>
-    <li>
-      <span>Flujo de Datos:</span> Es síncrono. Cuando cambias algo en el código, el formulario se
-      actualiza inmediatamente sin esperar al ciclo de detección de cambios.
-    </li>
-    <li>
-      <span>Estructura:</span>
-      <ul>
-        <li><span>TypeScript:</span> Defines FormControl, FormGroup o FormArray.</li>
-        <li>
-          <span>HTML:</span> Te conectas a ellos usando la directiva [formControl] o formGroup.
-        </li>
-      </ul>
-    </li>
-    <li>
-      <span>Ventajas:</span>
-      <ul>
-        <li>
-          <span>Inmutabilidad:</span> Cada cambio genera un nuevo estado, ideal para patrones
-          reactivos.
-        </li>
-        <li>
-          <span>Validación:</span> Se definen como funciones en el código, facilitando tests
-          unitarios sin necesidad de renderizar el HTML.
-        </li>
-        <li>
-          <span>Escalabilidad:</span> Perfectos para formularios dinámicos que crecen o cambian
-          según la lógica.
-        </li>
-      </ul>
-    </li>
-  </ul>
-</section>
+    <ul>
+      <li>
+        <span>Filosofía:</span> El "Modelo" es el centro de la verdad. Tú creas el objeto del
+        formulario en el código TypeScript.
+      </li>
+      <li>
+        <span>Flujo de Datos:</span> Es síncrono. Cuando cambias algo en el código, el formulario se
+        actualiza inmediatamente sin esperar al ciclo de detección de cambios.
+      </li>
+      <li>
+        <span>Estructura:</span>
+        <ul>
+          <li><span>TypeScript:</span> Defines FormControl, FormGroup o FormArray.</li>
+          <li>
+            <span>HTML:</span> Te conectas a ellos usando la directiva [formControl] o formGroup.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <span>Ventajas:</span>
+        <ul>
+          <li>
+            <span>Inmutabilidad:</span> Cada cambio genera un nuevo estado, ideal para patrones
+            reactivos.
+          </li>
+          <li>
+            <span>Validación:</span> Se definen como funciones en el código, facilitando tests
+            unitarios sin necesidad de renderizar el HTML.
+          </li>
+          <li>
+            <span>Escalabilidad:</span> Perfectos para formularios dinámicos que crecen o cambian
+            según la lógica.
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
 
-<section class="p-10">
-  <h2 class="font-darker text-3xl mb-6">Demo de Formulario Reactivo</h2>
+  <section>
+    <h2 class="font-darker text-3xl mb-6">Demo de Formulario Reactivo</h2>
 
-  <app-code-view [code]="reactiveCodeExample">
-    <div class="flex flex-col gap-3">
-      <label class="font-bold text-slate-700 font-darker text-xl">Nombre:</label>
+    <app-code-view [code]="reactiveCodeExample">
+      <div class="flex flex-col gap-3">
+        <label class="font-bold text-slate-700 font-darker text-xl">Nombre:</label>
 
-      <input
-        [formControl]="nameControl"
-        class="border-2 border-red-500 rounded-lg p-3 outline-none focus:ring-4 focus:ring-red-100 transition-all text-lg"
-        placeholder="Escribe y borra para ver el error..."
-      />
+        <input
+          [formControl]="nameControl"
+          class="border-2 border-red-500 rounded-lg p-3 outline-none focus:ring-4 focus:ring-red-100 transition-all text-lg"
+          placeholder="Escribe y borra para ver el error..."
+        />
 
-      @if (nameControl.invalid && nameControl.dirty) {
-        <span
-          class="text-red-500 text-sm font-semibold flex items-center gap-1 animate-in fade-in slide-in-from-top-1"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-4 h-4"
-            viewBox="0 0 20 20"
-            fill="currentColor"
+        @if (nameControl.invalid && nameControl.dirty) {
+          <span
+            class="text-red-500 text-sm font-semibold flex items-center gap-1 animate-in fade-in slide-in-from-top-1"
           >
-            <path
-              fill-rule="evenodd"
-              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
-              clip-rule="evenodd"
-            />
-          </svg>
-          El nombre es obligatorio
-        </span>
-      }
-    </div>
-  </app-code-view>
-</section>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-4 h-4"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            El nombre es obligatorio
+          </span>
+        }
+      </div>
+    </app-code-view>
+  </section>
+</div>
+
+<div>
+  <section class="max-w-3xl text-gray-800 font-darker text-2xl mb-10">
+    <h3>Formularios Basados en Plantilla ( Template-Driven )</h3>
+    <p>Es el enfoque clásico, similar a AngularJS, orientado a la rapidez y simplicidad.</p>
+    <ul>
+      <li>
+        <span>Filosofía:</span> La "Plantilla" (HTML) es el centro de la verdad. Angular infiere el
+        modelo a partir de lo que escribes en el HTML.
+      </li>
+      <li>
+        <span>Flujo de Datos:</span> Es asíncrono. Depende de la detección de cambios para
+        sincronizar la vista con el componente.
+      </li>
+      <li>
+        <span>Estructura:</span>
+        <ul>
+          <li>
+            <span>HTML:</span>Usas la directiva [(ngModel)] para crear un enlace bidireccional
+            (two-way binding).
+          </li>
+          <li>
+            <span>TypeScript:</span>En Angular 21, solemos usar un Signal para manejar el valor del
+            ngModel.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <span>Ventajas:</span>
+        <ul>
+          <li><span>Simplicidad:</span> Muy poco código en el archivo .ts.</li>
+          <li>
+            <span>Rapidez:</span> Ideal para formularios muy simples (como un login o un registro de
+            correo).
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="font-darker text-3xl mb-6">Demo de Formulario de Plantilla</h2>
+
+    <app-code-view [code]="templateCodeExample">
+      <div class="flex flex-col gap-2 p-4">
+        <label class="font-bold text-slate-700">Color Favorito:</label>
+        <input
+          [(ngModel)]="favoriteColor"
+          class="border-2 border-red-500 rounded p-2 outline-none focus:ring-2 ring-red-300"
+        />
+        <p>
+          Tu color es: <span class="font-mono">{{ favoriteColor() }}</span>
+        </p>
+      </div>
+    </app-code-view>
+  </section>
+</div>
