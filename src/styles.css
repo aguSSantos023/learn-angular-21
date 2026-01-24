@@ -8,6 +8,10 @@
 }
 
 @layer base {
+  body {
+    @apply font-darker;
+  }
+
   section ul {
     @apply list-disc ml-6 space-y-4;
   }
@@ -23,14 +27,6 @@
 
   section ul li ul span {
     @apply font-semibold;
-  }
-
-  section h3 {
-    @apply text-4xl font-darker font-bold mb-4;
-  }
-
-  section p {
-    @apply mb-4 text-gray-800;
   }
 }
 

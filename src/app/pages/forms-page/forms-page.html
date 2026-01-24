@@ -1,16 +1,20 @@
 <header class="mb-28">
   <h1 class="font-Monoton text-6xl">FORMULARIOS</h1>
-  <h2 class="font-darker text-3xl tracking-widest">REACTIVOS VS PLANTILLA</h2>
+  <h2 class="text-3xl tracking-widest">REACTIVOS VS PLANTILLA</h2>
 </header>
 
 <div class="mb-20">
-  <section class="max-w-3xl text-gray-800 font-darker text-2xl mb-10">
-    <h3>Formularios Reactivos ( Reactive Forms )</h3>
-    <p>
+  <header>
+    <h3 class="text-4xl font-bold uppercase tracking-tighter italic">
+      Formularios Reactivos ( Reactive Forms )
+    </h3>
+    <p class="mb-4 ml-3 text-3xl text-gray-800">
       Es el enfoque preferido para aplicaciones robustas y escalables. En Angular 21, siguen siendo
       la opción "pro" por su control explícito.
     </p>
+  </header>
 
+  <section class="max-w-3xl text-gray-800 text-2xl mb-10 ml-5">
     <ul>
       <li>
         <span>Filosofía:</span> El "Modelo" es el centro de la verdad. Tú creas el objeto del
@@ -50,11 +54,11 @@
   </section>
 
   <section>
-    <h2 class="font-darker text-3xl mb-6">Demo de Formulario Reactivo</h2>
+    <h2 class="text-3xl mb-6">Demo de Formulario Reactivo</h2>
 
     <app-code-view [code]="reactiveCodeExample">
       <div class="flex flex-col gap-3">
-        <label class="font-bold text-slate-700 font-darker text-xl">Nombre:</label>
+        <label class="font-bold text-slate-700 text-xl">Nombre:</label>
 
         <input
           [formControl]="nameControl"
@@ -86,10 +90,16 @@
   </section>
 </div>
 
-<div>
-  <section class="max-w-3xl text-gray-800 font-darker text-2xl mb-10">
-    <h3>Formularios Basados en Plantilla ( Template-Driven )</h3>
-    <p>Es el enfoque clásico, similar a AngularJS, orientado a la rapidez y simplicidad.</p>
+<div class="mb-20">
+  <header class="mb-10">
+    <h3 class="text-4xl font-bold uppercase tracking-tighter italic">
+      Formularios Basados en Plantilla ( Template-Driven )
+    </h3>
+    <p class="mb-4 ml-3 text-3xl text-gray-800">
+      Es el enfoque clásico, similar a AngularJS, orientado a la rapidez y simplicidad.
+    </p>
+  </header>
+  <section class="max-w-3xl text-gray-800 text-2xl mb-10 ml-5">
     <ul>
       <li>
         <span>Filosofía:</span> La "Plantilla" (HTML) es el centro de la verdad. Angular infiere el
@@ -116,17 +126,14 @@
         <span>Ventajas:</span>
         <ul>
           <li><span>Simplicidad:</span> Muy poco código en el archivo .ts.</li>
-          <li>
-            <span>Rapidez:</span> Ideal para formularios muy simples (como un login o un registro de
-            correo).
-          </li>
+          <li><span>Rapidez:</span> Ideal para formularios muy simples.</li>
         </ul>
       </li>
     </ul>
   </section>
 
   <section>
-    <h2 class="font-darker text-3xl mb-6">Demo de Formulario de Plantilla</h2>
+    <h2 class="text-3xl mb-6">Demo de Formulario de Plantilla</h2>
 
     <app-code-view [code]="templateCodeExample">
       <div class="flex flex-col gap-2 p-4">
@@ -137,6 +144,84 @@
         />
         <p>
           Tu color es: <span class="font-mono">{{ favoriteColor() }}</span>
+        </p>
+      </div>
+    </app-code-view>
+  </section>
+</div>
+
+<div class="mb-20">
+  <header class="mb-10">
+    <h3 class="text-4xl font-bold uppercase tracking-tighter italic">
+      Acceso Directo ( Template Reference Variables )
+    </h3>
+    <p class="mb-4 ml-3 text-3xl text-gray-800">
+      No es un sistema de formularios oficial, sino una funcionalidad del motor de plantillas para
+      interactuar con el DOM de forma puntual.
+    </p>
+  </header>
+
+  <section class="max-w-3xl text-gray-800 text-2xl mb-10 ml-5">
+    <ul>
+      <li>
+        <span>Filosofía:</span> El elemento del HTML es la fuente de verdad absoluta. Accedes a él
+        mediante una etiqueta (#nombre).
+      </li>
+      <li>
+        <span>Flujo de Datos:</span> Manual y bajo demanda. Los datos se "extraen" usualmente
+        mediante eventos (clics o cambios) y se pasan al componente.
+      </li>
+      <li>
+        <span>Estructura:</span>
+        <ul>
+          <li>
+            <span>HTML:</span> Añades un identificador con almohadilla (#miInput) al elemento.
+          </li>
+          <li>
+            <span>TypeScript:</span> Recibes el valor como argumento en una función o usas
+            ViewChild.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <span>Ventajas:</span>
+        <ul>
+          <li><span>Ligereza:</span> No requiere importar ReactiveFormsModule ni FormsModule.</li>
+          <li>
+            <span>Independencia:</span> Ideal para componentes simples donde no necesitas validación
+            de estado.
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-3xl mb-6 font-bold uppercase">Demo de Referencia Local</h2>
+
+    <app-code-view [code]="referenceCodeExample">
+      <div class="flex flex-col gap-3">
+        <label class="font-bold text-slate-700 text-xl italic">Valor instantáneo:</label>
+
+        <div class="flex gap-2">
+          <input
+            #manualInput
+            type="text"
+            class="flex-1 border-2 border-red-500 rounded-lg p-3 outline-none focus:ring-4 focus:ring-red-100 transition-all text-lg"
+            placeholder="Escribe algo aquí..."
+          />
+
+          <button
+            (click)="updateManualValue(manualInput.value)"
+            class="bg-red-500 text-white font-bold px-6 py-2 rounded-lg hover:bg-red-600 active:scale-95 transition-all cursor-pointer"
+          >
+            Capturar
+          </button>
+        </div>
+
+        <p class="text-xl mt-2 text-slate-600">
+          Valor en el TS:
+          <span class="font-mono">{{ manualValue() }}</span>
         </p>
       </div>
     </app-code-view>

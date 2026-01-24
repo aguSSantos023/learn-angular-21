@@ -11,6 +11,7 @@ import { CodeView } from '../../shared/components/code-view/code-view';
 export class FormsPage {
   nameControl = new FormControl('', { validators: [Validators.required] });
   favoriteColor = signal('');
+  manualValue = signal('');
 
   readonly reactiveCodeExample = `--code--
 
@@ -37,7 +38,6 @@ export class FormsPage {
   import { FormsModule } from '@angular/forms';
 
   @Component({
-    standalone: true,
     imports: [FormsModule],
     template: \`
       <input [(ngModel)]="favoriteColor"/>
@@ -48,4 +48,30 @@ export class FormsPage {
     favoriteColor = signal(''); // Angular 21 permite enlazar ngModel a un Signal
   }
   `.trim();
+
+  readonly referenceCodeExample = `--code--
+
+  import { Component, signal } from '@angular/core';
+
+  @Component({
+    template: \`
+      <input #inputRef type="text" />
+
+      <button (click)="capture(inputRef.value)">Capturar</button>
+
+      <p>Valor capturado: {{ value() }}</p>
+    \`
+  })
+  export class ReferenceComponent {
+    value = signal('');
+
+    capture(val: string) {
+      this.value.set(val);
+    }
+  }
+`;
+
+  updateManualValue(val: string) {
+    this.manualValue.set(val);
+  }
 }
