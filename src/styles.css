@@ -1,3 +1,47 @@
 /* You can add global styles to this file, and also import other style files */
 
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+  --font-Monoton: 'Monoton', sans-serif;
+  --font-darker: 'Darker Grotesque', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-darker;
+  }
+
+  section ul {
+    @apply list-disc ml-6 space-y-4;
+  }
+
+  section ul ul {
+    @apply mt-2 space-y-1 text-gray-600;
+    list-style-type: circle;
+  }
+
+  section ul li span {
+    @apply font-bold;
+  }
+
+  section ul li ul span {
+    @apply font-semibold;
+  }
+}
+
+@font-face {
+  font-family: 'Monoton';
+  src: url('/fonts/Monoton/Monoton-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Darker Grotesque';
+  src: url('/fonts/Darker_Grotesque/DarkerGrotesque-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
