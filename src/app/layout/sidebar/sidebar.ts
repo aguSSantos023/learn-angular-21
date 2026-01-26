@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ThemeManager } from '../../services/theme-manager';
 
 @Component({
   selector: 'app-sidebar',
@@ -8,12 +9,11 @@ import { RouterLink } from '@angular/router';
   styleUrl: './sidebar.css',
 })
 export class Sidebar {
+  protected theme = inject(ThemeManager);
 
   isOpen = signal<boolean>(true);
 
   toggle() {
-    this.isOpen.update(v => !v);
-
+    this.isOpen.update((v) => !v);
   }
-
 }

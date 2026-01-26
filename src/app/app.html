@@ -1,19 +1,21 @@
-<div class="flex h-screen bg-pink-50">
+<div
+  class="flex h-screen bg-pink-50 transition-colors duration-500 dark:bg-slate-950 dark:text-pink-50"
+>
   <button
     (click)="openSidebar()"
-    class="fixed top-3 left-3 bg-red-400 rounded-full p-2 cursor-pointer z-40"
+    class="fixed top-3 left-3 bg-red-400 dark:bg-slate-200 text-pink-50 dark:text-slate-950 rounded-full p-2 cursor-pointer z-40"
   >
     @if (sidebar()?.isOpen()) {
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
         <path
-          fill="#fff"
+          fill="currentColor"
           d="M10.15 16.15L6.7 12.7q-.3-.3-.3-.7t.3-.7l3.45-3.45q.25-.25.55-.125t.3.475v7.6q0 .35-.3.475t-.55-.125M13 20V4q0-.425.288-.712T14 3t.713.288T15 4v16q0 .425-.288.713T14 21t-.712-.288T13 20"
         />
       </svg>
     } @else {
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
         <path
-          fill="#fff"
+          fill="currentColor"
           d="M9 20V4q0-.425.288-.712T10 3t.713.288T11 4v16q0 .425-.288.713T10 21t-.712-.288T9 20m4-4.2V8.2q0-.35.3-.475t.55.125l3.45 3.45q.3.3.3.7t-.3.7l-3.45 3.45q-.25.25-.55.125T13 15.8"
         />
       </svg>
