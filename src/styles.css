@@ -7,6 +7,11 @@
   --font-darker: 'Darker Grotesque', sans-serif;
 }
 
+/* Esto le dice a Tailwind 4 que la variante 'dark:'
+  debe activarse cuando encuentre la clase .dark en el HTML
+*/
+@variant dark (&:where(.dark, .dark *));
+
 @layer base {
   body {
     @apply font-darker;

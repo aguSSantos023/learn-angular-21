@@ -1,20 +1,17 @@
 import { Component, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Sidebar } from "./layout/sidebar/sidebar";
+import { Sidebar } from './layout/sidebar/sidebar';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, Sidebar],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
+  sidebar = viewChild(Sidebar);
 
-  sidebar = viewChild(Sidebar)
-
-  openSidebar(){
-    this.sidebar()?.toggle()
-
+  toggleSidebar() {
+    this.sidebar()?.toggle();
   }
-
 }
