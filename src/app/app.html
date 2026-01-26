@@ -2,8 +2,8 @@
   class="flex h-screen bg-pink-50 transition-colors duration-500 dark:bg-slate-950 dark:text-pink-50"
 >
   <button
-    (click)="openSidebar()"
-    class="fixed top-3 left-3 bg-red-400 dark:bg-slate-200 text-pink-50 dark:text-slate-950 rounded-full p-2 cursor-pointer z-40"
+    (click)="toggleSidebar()"
+    class="fixed top-3 left-3 bg-red-400 dark:bg-slate-950 border-pink-50 text-pink-50 rounded-full p-2 cursor-pointer z-40"
   >
     @if (sidebar()?.isOpen()) {
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
