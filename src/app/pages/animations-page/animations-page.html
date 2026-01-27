@@ -1,0 +1,60 @@
+<header class="mb-28">
+  <h1 class="font-monoton text-6xl">ANIMACIONES</h1>
+  <h2 class="text-3xl tracking-widest">LOS NUEVOS ANIMATE ENTER & LEAVE</h2>
+</header>
+
+<main>
+  <section>
+    <h3 class="text-4xl font-bold uppercase tracking-tighter italic">Concepto</h3>
+
+    <p class="mb-4 ml-3 text-3xl">
+      En Angular 21 se simplifica las animaciones descartando las animaciones con triggers, ahora se
+      usaran <span class="special-code">[animate.enter]</span> y
+      <span class="special-code">[animate.leave]</span> como atributos en html.
+    </p>
+
+    <ul class="max-w-3xl text-gray-800 dark:text-pink-50 text-2xl mb-10 ml-10">
+      <li>
+        <span class="special-code">[animate.enter]</span> : Aplica una clase CSS cuando el elemento
+        aparece en el DOM (ej. por un &#64;if).
+      </li>
+      <li>
+        <span class="special-code">[animate.leave]</span>: Aplica una clase CSS cuando el elemento
+        va a ser eliminado del DOM. Angular espera a que la animación termine antes de quitar el
+        elemento físicamente.
+      </li>
+    </ul>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-3xl mb-6">Animacion Enter</h2>
+    <app-code-view [code]="enterCodeExample">
+      <button
+        (click)="toggleEnter()"
+        class="text-xl font-bold p-2 rounded bg-red-400 text-pink-50 cursor-pointer"
+      >
+        Mostrar Elemento
+      </button>
+
+      @if (isEnterVisible()) {
+        <div [animate.enter]="'entrada'" class="caja">He aparecido!</div>
+      }
+    </app-code-view>
+  </section>
+
+  <section>
+    <h2 class="text-3xl mb-6">Animacion Leave</h2>
+    <app-code-view [code]="enterCodeExample">
+      <button
+        (click)="toggleLeave()"
+        class="text-xl font-bold p-2 rounded bg-red-400 text-pink-50 cursor-pointer"
+      >
+        Ocultar Elemento
+      </button>
+
+      @if (isLeaveVisible()) {
+        <div [animate.leave]="'salida'" class="caja">No me ves!</div>
+      }
+    </app-code-view>
+  </section>
+</main>

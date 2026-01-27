@@ -1,0 +1,38 @@
+.caja {
+  padding: 20px;
+  background: lightcoral;
+  margin-top: 10px;
+  color: white;
+  font-weight: 800;
+  font-size: larger;
+}
+
+.entrada {
+  animation: aparecer 0.8s forwards;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.salida {
+  animation: desaparecer 0.5s ease-in;
+}
+
+@keyframes desaparecer {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
